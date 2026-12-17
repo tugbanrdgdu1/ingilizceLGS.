@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LGS Word Camp</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="icon" href="/icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Word Camp">
+<meta name="theme-color" content="#4f46e5">
+<style>
+:root{--p:#4f46e5;--p2:#7c3aed;--o:#f97316;--g:#16a34a;--r:#dc2626;--y:#f59e0b;--bg:#f4f3ff;--card:#fff;--t:#1e1b4b;--m:#6b7280;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t);}
+#app{max-width:520px;margin:0 auto;min-height:100vh;padding:16px 16px 96px}
+h1,h2,h3{margin:0}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.logo{font-weight:800;font-size:20px;color:var(--p)}
+.chips{display:flex;gap:6px}
+.chip{background:#fff;border-radius:999px;padding:6px 10px;font-weight:700;font-size:14px;box-shadow:0 1px 3px #0001}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px #4f46e512}
+.hero{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff}
+.hero .sub{opacity:.9}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:800;background:var(--p);color:#fff;cursor:pointer;text-align:center;text-decoration:none}
+.btn.o{background:var(--o)}.btn.g{background:var(--g)}.btn.w{background:#fff;color:var(--p);border:2px solid #e0e7ff}.btn.r{background:#fee2e2;color:var(--r)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.5}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.unit{display:flex;align-items:center;gap:12px;cursor:pointer}
+.unit .em{font-size:30px;width:48px;height:48px;border-radius:14px;background:#eef2ff;display:flex;align-items:center;justify-content:center}
+.unit .info{flex:1}
+.unit .name{font-weight:800}
+.small{font-size:13px;color:var(--m)}
+.bar{height:9px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--g),#4ade80);border-radius:99px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:center;box-shadow:0 -2px 10px #0001;padding-bottom:env(safe-area-inset-bottom)}
+.nav div{flex:1;max-width:130px;text-align:center;padding:9px 0;font-size:12px;font-weight:700;color:var(--m);cursor:pointer}
+.nav div b{display:block;font-size:22px}
+.nav .on{color:var(--p)}
+.back{background:none;border:0;font-size:16px;font-weight:700;color:var(--p);padding:4px 0;margin-bottom:8px;cursor:pointer}
+.mod{display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.badge{display:inline-block;background:#fef3c7;color:#b45309;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800}
+.big{font-size:34px;font-weight:900;text-align:center;margin:8px 0}
+.qtext{font-size:18px;font-weight:700;white-space:pre-wrap;line-height:1.45}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #e5e7eb;border-radius:14px;padding:14px;font-size:16px;font-weight:600;margin-top:9px;cursor:pointer;color:var(--t)}
+.opt.ok{border-color:var(--g);background:#dcfce7}.opt.no{border-color:var(--r);background:#fee2e2}
+.fb{margin-top:12px;padding:12px;border-radius:12px;font-weight:600}
+.fb.ok{background:#dcfce7;color:#166534}.fb.no{background:#fee2e2;color:#991b1b}
+.spk{border:0;background:#eef2ff;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer}
+.flash{text-align:center;padding:26px 16px}
+.flash .en{font-size:32px;font-weight:900}
+.flash .tr{font-size:20px;color:var(--p);font-weight:700;margin-top:8px}
+.flash .ex{margin-top:16px;color:#374151;font-style:italic}
+.flash .ex b{color:var(--o);font-style:normal}
+.pin{display:flex;gap:14px;justify-content:center;margin:22px 0}
+.pin i{width:18px;height:18px;border-radius:50%;background:#c7d2fe}.pin i.f{background:var(--p)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:300px;margin:0 auto}
+.pad button{border:0;background:#fff;border-radius:18px;height:64px;font-size:26px;font-weight:800;color:var(--t);box-shadow:0 2px 6px #0001;cursor:pointer}
+.err{color:var(--r);text-align:center;font-weight:700;min-height:22px}
+.days{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:10px}
+.days div{flex:1;text-align:center;font-size:11px;color:var(--m)}
+.days span{display:block;background:linear-gradient(180deg,var(--p2),var(--p));border-radius:6px 6px 0 0;margin:0 auto 4px;width:70%}
+.alert{background:#fff7ed;border:2px solid #fed7aa;color:#9a3412}
+input{width:100%;padding:13px;border:2px solid #e5e7eb;border-radius:12px;font-size:17px;margin-top:6px}
+.grammar{line-height:1.6}
+.grammar u{text-decoration:none;background:#fef3c7;padding:0 3px;border-radius:4px;font-weight:700}
+.stat{text-align:center}.stat b{display:block;font-size:26px}
+.center{text-align:center}
+.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.tag{font-size:12px;font-weight:800;color:var(--p);background:#eef2ff;padding:3px 8px;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:6px 2px;border-bottom:1px solid #f1f5f9}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="/words.js"></script>
+<script>
+// ====== Veri hazırlığı ======
+const MOD_SIZE = 10;
+const W = []; // tüm kelimeler
+UNITS.forEach((u, ui) => {
+  u.words = u.w.trim().split('\n').map((l, i) => {
+    let s = l.trim(), star = s[0] === '*'; if (star) s = s.slice(1);
+    const [en, tr, ex] = s.split('|');
+    const w = { id: ui + '_' + i, u: ui, i, en: en.trim(), tr: tr.trim(), ex: (ex || '').trim(), star };
+    W.push(w); return w;
+  });
+  u.mods = []; for (let k = 0; k < u.words.length; k += MOD_SIZE) u.mods.push(u.words.slice(k, k + MOD_SIZE));
+});
+const WID = Object.fromEntries(W.map(w => [w.id, w]));
+const HOUR = 3600e3, DAY = 24 * HOUR;
+const INTERVAL = [0, 4 * HOUR, DAY, 3 * DAY, 7 * DAY, 16 * DAY];
+const KNOWN_BOX = 3;
+
+// ====== Yardımcılar ======
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const today = (t = Date.now()) => new Date(t).toLocaleDateString('sv-SE');
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function speak(t) { try { const u = new SpeechSynthesisUtterance(t.replace(/\.\.\./g, ' ')); u.lang = 'en-US'; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { } }
+const starBadge = w => w.star ? '<span class="badge">⭐ Sınavda çok çıkar</span>' : '';
+
+// ====== Sunucu ======
+let LOCAL = false;
+async function api(body) {
+  if (!LOCAL) {
+    try {
+      const r = await fetch('/api/state', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const ct = r.headers.get('content-type') || '';
+      if (ct.includes('json')) return await r.json();
+      LOCAL = true; // api yoksa (bilgisayarda deneme) yerel moda geç
+    } catch (e) {
+      if (location.protocol === 'file:' || /^(localhost|127\.)/.test(location.hostname)) LOCAL = true;
+      else return { error: 'İnternete bağlanılamadı. Bağlantını kontrol et.' };
+    }
+  }
+  return localApi(body);
+}
+function localApi(b) { // sadece deneme modu
+  const db = JSON.parse(localStorage.getItem('lgswc_db') || '{"students":{}}'); const C = '0000';
+  const save = () => localStorage.setItem('lgswc_db', JSON.stringify(db)); const S = db.students;
+  if (b.action === 'login') { if (b.code === C) return { role: 'coach' }; return S[b.code] ? { role: 'student', data: S[b.code].data || {} } : { error: 'Bu kod bulunamadı.' }; }
+  if (b.action === 'save') { if (!S[b.code]) return { error: 'yok' }; S[b.code].data = b.data; S[b.code].updated = Date.now(); save(); return { ok: true }; }
+  if (b.coach !== C) return { error: 'Koç kodu yanlış.' };
+  if (b.action === 'list') return { students: Object.values(S) };
+  if (b.action === 'add') { if (!/^\d{4}$/.test(b.code)) return { error: 'Kod 4 haneli olmalı.' }; if (b.code === C || S[b.code]) return { error: 'Bu kod kullanılıyor.' }; S[b.code] = { name: b.name, code: b.code, data: {} }; save(); return { ok: true }; }
+  if (b.action === 'update') { const s = S[b.code]; const nc = b.newCode || b.code; if (nc !== b.code) { if (S[nc] || nc === C) return { error: 'Bu kod kullanılıyor.' }; delete S[b.code]; } s.name = b.name; s.code = nc; S[nc] = s; save(); return { ok: true }; }
+  if (b.action === 'delete') { delete S[b.code]; save(); return { ok: true }; }
+}
+
+// ====== Durum ======
+let ST = { role: null, code: null, D: null, view: 'home', unit: 0, mod: 0, card: 0, Q: null, coach: null, students: [], sel: null };
+function blankD() { return { w: {}, days: {}, lgs: [], xp: 0 }; }
+let saveT = null;
+function save(now) {
+  if (ST.role !== 'student') return;
+  clearTimeout(saveT);
+  const go = () => api({ action: 'save', code: ST.code, data: ST.D });
+  if (now) go(); else saveT = setTimeout(go, 1500);
+}
+function dayRec() { const k = today(); return ST.D.days[k] || (ST.D.days[k] = [0, 0, 0]); } // [saniye, cevap, doğru]
+
+// Çalışma süresi takibi (ekran açık ve son 60 sn içinde dokunulduysa)
+let lastAct = Date.now();
+['click', 'touchstart', 'keydown'].forEach(e => addEventListener(e, () => lastAct = Date.now(), { passive: true }));
+setInterval(() => {
+  if (ST.role === 'student' && ST.D && document.visibilityState === 'visible' && Date.now() - lastAct < 60000) {
+    dayRec()[0] += 5; if (dayRec()[0] % 60 === 0) save();
+  }
+}, 5000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(true); });
+
+// ====== İstatistik ======
+function stats(D) {
+  D = D || blankD(); const w = D.w || {}; const now = Date.now();
+  const per = UNITS.map(u => ({ total: u.words.length, seen: 0, known: 0 }));
+  let seen = 0, known = 0, due = 0;
+  for (const id in w) { const x = WID[id]; if (!x) continue; seen++; per[x.u].seen++; if (w[id][0] >= KNOWN_BOX) { known++; per[x.u].known++; } if (w[id][4] <= now) due++; }
+  const days = D.days || {}; let totalSec = 0; for (const k in days) totalSec += days[k][0];
+  let streak = 0; for (let i = 0; i < 400; i++) { const k = today(now - i * DAY); const r = days[k]; if (r && (r[1] > 0)) streak++; else if (i > 0) break; }
+  const last7 = []; for (let i = 6; i >= 0; i--) { const k = today(now - i * DAY); const r = days[k] || [0, 0, 0]; last7.push({ k, sec: r[0], ans: r[1], cor: r[2] }); }
+  const weak = Object.entries(w).filter(([id, v]) => WID[id] && v[2] > 0).sort((a, b) => (b[1][2] - b[1][1] / 3) - (a[1][2] - a[1][1] / 3)).slice(0, 10).map(([id, v]) => ({ w: WID[id], c: v[1], x: v[2] }));
+  let lastDay = Object.keys(days).filter(k => days[k][1] > 0).sort().pop() || null;
+  return { per, seen, known, due, totalSec, streak, last7, weak, today: days[today()] || [0, 0, 0], lgs: D.lgs || [], xp: D.xp || 0, lastDay };
+}
+const mins = s => Math.round(s / 60);
+
+// ====== Giriş ======
+let pin = '';
+function viewLogin(err) {
+  $('#app').innerHTML = `
+  <div style="text-align:center;margin-top:40px">
+    <div style="font-size:60px">🦊</div>
+    <h1 style="color:var(--p);font-size:28px">LGS Word Camp</h1>
+    <div class="small" style="margin-top:6px">Giriş kodunu yaz</div>
+  </div>
+  <div class="pin">${[0, 1, 2, 3].map(i => `<i class="${i < pin.length ? 'f' : ''}"></i>`).join('')}</div>
+  <div class="err">${esc(err || '')}</div>
+  <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'].map(k => k === '' ? '<span></span>' : `<button onclick="pinKey('${k}')">${k}</button>`).join('')}</div>`;
+}
+async function pinKey(k) {
+  if (k === '⌫') pin = pin.slice(0, -1); else if (pin.length < 4) pin += k;
+  viewLogin();
+  if (pin.length === 4) { const c = pin; pin = ''; await login(c); }
+}
+async function login(code, silent) {
+  const r = await api({ action: 'login', code });
+  if (r.error) { localStorage.removeItem('lgswc_login'); return viewLogin(silent ? '' : r.error); }
+  localStorage.setItem('lgswc_login', code);
+  ST.code = code; ST.role = r.role;
+  if (r.role === 'coach') { ST.coach = code; return coachLoad(); }
+  ST.D = Object.assign(blankD(), r.data || {});
+  ST.view = 'home'; render();
+}
+function logout() { if (!confirm('Çıkış yapılsın mı?')) return; save(true); localStorage.removeItem('lgswc_login'); ST = { role: null, view: 'home' }; viewLogin(); }
+
+// ====== Öğrenci ekranları ======
+function nav() {
+  const it = [['home', '🏠', 'Üniteler'], ['review', '🔁', 'Tekrar'], ['lgs', '📝', 'LGS Soru'], ['progress', '📊', 'Durumum']];
+  return `<div class="nav">${it.map(([v, e, t]) => `<div class="${ST.view === v ? 'on' : ''}" onclick="go('${v}')"><b>${e}</b>${t}</div>`).join('')}</div>`;
+}
+function go(v) { ST.view = v; ST.Q = null; render(); scrollTo(0, 0); }
+function topBar() {
+  const s = stats(ST.D);
+  return `<div class="top"><div class="logo">🦊 Word Camp</div><div class="chips"><span class="chip">🔥 ${s.streak}</span><span class="chip">⚡ ${s.xp}</span></div></div>`;
+}
+function render() {
+  if (ST.role === 'coach') return coachRender();
+  if (!ST.role) return viewLogin();
+  const v = ST.view;
+  if (ST.Q) return quizRender();
+  const f = { home: vHome, unit: vUnit, learn: vLearn, review: vReview, lgs: vLgs, progress: vProgress, grammar: vGrammar }[v] || vHome;
+  $('#app').innerHTML = f() + nav();
+}
+
+function vHome() {
+  const s = stats(ST.D), h = new Date().getHours();
+  let alert = '';
+  if (h >= 20 && s.today[1] === 0) alert = `<div class="card alert pop"><b>🔔 Kelime tekrar vakti geldi!</b><br>Bugün henüz çalışmadın. 10 dakika yeter 💪</div>`;
+  const remind = localStorage.getItem('lgswc_rem') ? '' : `<div class="card"><b>🔔 Her akşam 20:00'de hatırlatma</b><div class="small" style="margin:6px 0 10px">Butona bas, açılan ekranda "Ekle" de. Telefonun her akşam 8'de "Kelime tekrar vakti!" diye hatırlatır.</div><a class="btn w" href="/reminder.ics" onclick="localStorage.setItem('lgswc_rem',1)">Hatırlatıcıyı kur</a></div>`;
+  return topBar() + alert + `
+  <div class="card hero">
+    <div style="font-size:15px" class="sub">Bugün ${mins(s.today[0])} dk çalıştın · ${s.today[2]} doğru</div>
+    <div style="font-size:22px;font-weight:900;margin:6px 0 12px">${s.due ? `Tekrar bekleyen ${s.due} kelime var` : 'Harika! Bekleyen tekrar yok 🎉'}</div>
+    ${s.due ? `<button class="btn o" onclick="startReview()">🔁 Hemen tekrar et</button>` : `<button class="btn o" onclick="openNext()">▶️ Yeni kelimelere devam</button>`}
+  </div>` + remind +
+    UNITS.map((u, i) => {
+      const p = s.per[i]; const pct = Math.round(p.known / p.total * 100);
+      return `<div class="card unit" onclick="openUnit(${i})"><div class="em">${u.e}</div><div class="info"><div class="small">Unit ${i + 1}</div><div class="name">${esc(u.t)}</div><div class="bar"><i style="width:${pct}%"></i></div><div class="small" style="margin-top:4px">${p.known} / ${p.total} kelime biliyorsun</div></div></div>`;
+    }).join('');
+}
+function openNext() { // ilk bitmemiş modülü aç
+  for (let u = 0; u < UNITS.length; u++) for (let m = 0; m < UNITS[u].mods.length; m++) if (UNITS[u].mods[m].some(w => !ST.D.w[w.id])) { ST.unit = u; ST.mod = m; ST.card = 0; return go('learn'); }
+  go('review');
+}
+function openUnit(i) { ST.unit = i; go('unit'); }
+function vUnit() {
+  const u = UNITS[ST.unit], w = ST.D.w;
+  return `<button class="back" onclick="go('home')">← Üniteler</button>
+  <div class="card hero"><div class="sub">Unit ${ST.unit + 1}</div><h2>${u.e} ${esc(u.t)}</h2><div class="sub" style="margin-top:4px">${u.words.length} kelime · ${u.mods.length} modül</div></div>
+  <div class="card mod" onclick="go('grammar')"><div><b>📘 Grammar</b><div class="small">Bu ünitenin dil bilgisi özeti</div></div><span>›</span></div>
+  ${u.mods.map((m, mi) => {
+    const kn = m.filter(x => w[x.id] && w[x.id][0] >= KNOWN_BOX).length, se = m.filter(x => w[x.id]).length;
+    return `<div class="card"><div class="mod"><div><b>Module ${mi + 1}</b><div class="small">${m.length} kelime · ${m.filter(x => x.star).length} ⭐ · ${kn} biliyorsun</div></div><span class="tag">${se === m.length ? (kn === m.length ? '✅ Tamam' : 'Çalışıldı') : se ? 'Devam' : 'Yeni'}</span></div>
+    <div class="bar"><i style="width:${kn / m.length * 100}%"></i></div>
+    <div class="row" style="margin-top:12px"><button class="btn w" onclick="startLearn(${mi})">📖 Öğren</button><button class="btn" onclick="startModTest(${mi})">✏️ Test</button></div></div>`;
+  }).join('')}`;
+}
+function vGrammar() {
+  const u = UNITS[ST.unit];
+  return `<button class="back" onclick="go('unit')">← ${esc(u.t)}</button><div class="card"><h3 style="margin-bottom:10px">📘 ${esc(u.t)} – Grammar</h3><div class="grammar">${u.g}</div></div>`;
+}
+function startLearn(mi) { ST.mod = mi; ST.card = 0; go('learn'); }
+function vLearn() {
+  const m = UNITS[ST.unit].mods[ST.mod], w = m[ST.card];
+  if (!ST.D.w[w.id]) { ST.D.w[w.id] = [0, 0, 0, Date.now(), Date.now()]; save(); }
+  const ex = esc(w.ex).replace(new RegExp('(' + escRe(esc(w.en)) + ')', 'i'), '<b>$1</b>');
+  return `<button class="back" onclick="go('unit')">← ${esc(UNITS[ST.unit].t)} · Module ${ST.mod + 1}</button>
+  <div class="small center">${ST.card + 1} / ${m.length}</div><div class="bar" style="margin-bottom:12px"><i style="width:${(ST.card + 1) / m.length * 100}%"></i></div>
+  <div class="card flash pop">${starBadge(w)}
+    <div class="en" style="margin-top:10px">${esc(w.en)}</div>
+    <button class="spk" style="margin-top:10px" onclick="speak(${esc(JSON.stringify(w.en))})">🔊</button>
+    <div class="tr">${esc(w.tr)}</div>
+    <div class="ex">"${ex}" <button class="spk" style="width:34px;height:34px;font-size:15px" onclick="speak(${esc(JSON.stringify(w.ex))})">🔊</button></div>
+  </div>
+  <div class="row"><button class="btn w" ${ST.card ? '' : 'disabled'} onclick="ST.card--;render()">← Önceki</button>
+  ${ST.card < m.length - 1 ? `<button class="btn" onclick="ST.card++;render()">Sonraki →</button>` : `<button class="btn o" onclick="startModTest(${ST.mod})">✏️ Teste geç</button>`}</div>`;
+}
+
+// ====== Kelime sorusu ======
+function wordQ(w) {
+  const dir = Math.random() < .6 ? 'en' : 'tr';
+  const same = UNITS[w.u].words.filter(x => x.id !== w.id && x.tr !== w.tr && x.en !== w.en);
+  const others = shuffle(same).slice(0, 3);
+  const opts = shuffle([w, ...others]);
+  return { type: 'w', w, dir, opts, ans: opts.indexOf(w) };
+}
+function startModTest(mi) {
+  ST.mod = mi; const m = UNITS[ST.unit].mods[mi];
+  m.forEach(w => { if (!ST.D.w[w.id]) ST.D.w[w.id] = [0, 0, 0, Date.now(), Date.now()]; });
+  ST.Q = { title: `${UNITS[ST.unit].t} · Module ${mi + 1}`, items: shuffle(m).map(wordQ), i: 0, cor: 0, done: null, back: 'unit' };
+  render(); scrollTo(0, 0);
+}
+function startReview() {
+  const now = Date.now();
+  const due = Object.entries(ST.D.w).filter(([id, v]) => WID[id] && v[4] <= now).sort((a, b) => a[1][4] - b[1][4]).slice(0, 20).map(([id]) => WID[id]);
+  if (!due.length) return go('review');
+  ST.Q = { title: 'Tekrar', items: shuffle(due).map(wordQ), i: 0, cor: 0, back: 'home' };
+  render(); scrollTo(0, 0);
+}
+function quizRender() {
+  const Q = ST.Q;
+  if (Q.i >= Q.items.length) return quizEnd();
+  const it = Q.items[Q.i];
+  let head = '', opts = '';
+  if (it.type === 'w') {
+    const w = it.w;
+    head = `${starBadge(w)}<div class="small" style="margin-top:8px">${it.dir === 'en' ? 'Bu kelimenin Türkçesi hangisi?' : 'Bunun İngilizcesi hangisi?'}</div>
+      <div class="big">${esc(it.dir === 'en' ? w.en : w.tr)} ${it.dir === 'en' ? `<button class="spk" onclick="speak(${esc(JSON.stringify(w.en))})">🔊</button>` : ''}</div>`;
+    opts = it.opts.map((o, k) => `<button class="opt" id="o${k}" onclick="answer(${k})">${esc(it.dir === 'en' ? o.tr : o.en)}</button>`).join('');
+  } else {
+    head = `${it.star ? '<span class="badge">⭐ Sınavda çok çıkar</span>' : ''}<div class="tag" style="display:inline-block;margin:6px 0">${esc(it.tag || '')}</div><div class="qtext">${esc(it.q)}</div>`;
+    opts = it.o.map((o, k) => `<button class="opt" id="o${k}" onclick="answer(${k})"><b>${'ABCD'[k]})</b> ${esc(o)}</button>`).join('');
+  }
+  $('#app').innerHTML = `<button class="back" onclick="quitQuiz()">✕ ${esc(Q.title)}</button>
+  <div class="small center">${Q.i + 1} / ${Q.items.length}</div><div class="bar" style="margin-bottom:12px"><i style="width:${Q.i / Q.items.length * 100}%"></i></div>
+  <div class="card pop">${head}${opts}<div id="fb"></div></div>`;
+}
+function quitQuiz() { if (ST.Q.i > 0 && ST.Q.i < ST.Q.items.length && !confirm('Testten çıkılsın mı?')) return; const b = ST.Q.back; ST.Q = null; go(b); }
+function answer(k) {
+  const Q = ST.Q, it = Q.items[Q.i]; if (it.done) return; it.done = true;
+  const ok = k === (it.type === 'w' ? it.ans : it.a);
+  document.querySelectorAll('.opt').forEach(b => b.disabled = true);
+  $('#o' + k).classList.add(ok ? 'ok' : 'no'); if (!ok) $('#o' + (it.type === 'w' ? it.ans : it.a)).classList.add('ok');
+  const r = dayRec(); r[1]++; if (ok) { r[2]++; Q.cor++; ST.D.xp = (ST.D.xp || 0) + 10; }
+  let msg = '';
+  if (it.type === 'w') {
+    const w = it.w, v = ST.D.w[w.id] || (ST.D.w[w.id] = [0, 0, 0, 0, 0]), now = Date.now();
+    if (ok) { if (v[0] === 0 || now >= v[4]) v[0] = Math.min(v[0] + 1, 5); v[1]++; v[4] = now + INTERVAL[v[0]]; }
+    else { v[0] = 1; v[2]++; v[4] = now + INTERVAL[1]; }
+    v[3] = now;
+    msg = `<b>${esc(w.en)}</b> = ${esc(w.tr)}<div class="small" style="margin-top:4px">"${esc(w.ex)}"</div>`;
+    if (ok) speak(w.en);
+  } else msg = esc(it.ex || '');
+  $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'} pop">${ok ? '✅ Doğru! +10' : '❌ Yanlış'}<div style="margin-top:6px;font-weight:500">${msg}</div></div>
+  <button class="btn" style="margin-top:12px" onclick="ST.Q.i++;render();scrollTo(0,0)">Devam →</button>`;
+  save();
+}
+function quizEnd() {
+  const Q = ST.Q, n = Q.items.length, pct = Math.round(Q.cor / n * 100);
+  if (Q.lgs && !Q.saved) { Q.saved = true; ST.D.lgs.push([Date.now(), Q.cor, n]); }
+  save(true);
+  const msg = pct === 100 ? 'Mükemmel! 🏆' : pct >= 70 ? 'Çok iyi! 💪' : pct >= 40 ? 'Fena değil, tekrar edelim 🙂' : 'Hiç sorun değil, tekrar ede ede öğreneceksin 🌱';
+  $('#app').innerHTML = `<div class="card center pop" style="margin-top:30px"><div style="font-size:64px">${pct >= 70 ? '🎉' : '🦊'}</div>
+  <div class="big">${Q.cor} / ${n}</div><div style="font-size:18px;font-weight:700">${msg}</div><div class="small" style="margin-top:6px">+${Q.cor * 10} XP kazandın</div></div>
+  <button class="btn" onclick="const b=ST.Q.back;ST.Q=null;go(b)">Tamam</button>`;
+}
+
+// ====== Tekrar sayfası ======
+function vReview() {
+  const s = stats(ST.D);
+  return topBar() + `<div class="card hero center"><div style="font-size:48px">🔁</div><div style="font-size:22px;font-weight:900">${s.due} kelime tekrar bekliyor</div>
+  <div class="sub" style="margin-top:6px">Unuttuğun kelimeler daha sık, bildiklerin daha seyrek gelir.</div></div>
+  ${s.due ? `<button class="btn o" onclick="startReview()">Tekrara başla</button>` : `<div class="card center">Şu an tekrar edilecek kelime yok 🎉<br><br><button class="btn" onclick="openNext()">Yeni kelimeler öğren</button></div>`}`;
+}
+
+// ====== LGS soru sayfası ======
+function reachedUnits() { // ünitenin en az yarısını görmüşse o ünite açık
+  const s = stats(ST.D); return s.per.map((p, i) => p.seen >= p.total / 2 ? i : -1).filter(i => i >= 0);
+}
+function autoQ(w, pool) {
+  const re = new RegExp('\\b' + escRe(w.en) + '\\b', 'i'); if (!re.test(w.ex)) return null;
+  const sent = w.ex.replace(re, '______');
+  const cand = shuffle(pool.filter(x => x.en.toLowerCase() !== w.en.toLowerCase() && !new RegExp('\\b' + escRe(x.en) + '\\b', 'i').test(w.ex)));
+  const isV = x => /m[ae]k\b/.test(x.tr), multi = x => x.en.includes(' ');
+  const score = x => (isV(x) === isV(w) ? 0 : 4) + (multi(x) === multi(w) ? 0 : 2) + (x.u !== w.u ? 0 : 1);
+  const ds = cand.sort((a, b) => score(a) - score(b)).slice(0, 3); if (ds.length < 3) return null;
+  const opts = shuffle([w, ...ds]);
+  return { type: 'l', tag: 'Unit ' + (w.u + 1) + ' · ' + UNITS[w.u].t, q: 'Which of the following best completes the sentence?\n\n"' + sent + '"', o: opts.map(x => x.en), a: opts.indexOf(w), ex: `Doğru cevap: ${w.en} (${w.tr}).`, star: w.star };
+}
+function startLgs() {
+  const ru = reachedUnits(); const seen = Object.keys(ST.D.w).map(id => WID[id]).filter(Boolean);
+  const hand = shuffle(LGSQ.filter(q => ru.includes(q.u))).slice(0, 6).map(q => ({ type: 'l', tag: 'Unit ' + (q.u + 1) + ' · ' + UNITS[q.u].t, q: q.q, o: q.o, a: q.a, ex: q.ex }));
+  const autos = []; for (const w of shuffle(seen)) { if (hand.length + autos.length >= 10) break; const q = autoQ(w, seen); if (q) autos.push(q); }
+  const items = shuffle([...hand, ...autos]);
+  if (items.length < 3) return alert('Önce biraz daha kelime öğren, sonra LGS soruları açılacak 🙂');
+  ST.Q = { title: 'LGS Soruları', items, i: 0, cor: 0, back: 'lgs', lgs: true };
+  render(); scrollTo(0, 0);
+}
+function vLgs() {
+  const ru = reachedUnits(), s = stats(ST.D);
+  const last = s.lgs.slice(-5).reverse();
+  return topBar() + `<div class="card hero"><div style="font-size:40px">📝</div><h2>LGS Tarzı Sorular</h2>
+  <div class="sub" style="margin-top:6px">Sadece çalıştığın ünitelerden ve öğrendiğin kelimelerden soru gelir.</div></div>
+  <div class="card"><b>Açık üniteler</b><div style="margin-top:8px">${ru.length ? ru.map(i => `<span class="tag" style="display:inline-block;margin:3px">${UNITS[i].e} ${esc(UNITS[i].t)}</span>`).join('') : '<span class="small">Henüz yok. Bir ünitenin en az yarısını çalışınca o ünitenin LGS soruları açılır. Şimdilik öğrendiğin kelimelerden cümle soruları gelir.</span>'}</div></div>
+  <button class="btn o" onclick="startLgs()" ${s.seen < 4 ? 'disabled' : ''}>10 soruluk test başlat</button>
+  ${last.length ? `<div class="card" style="margin-top:12px"><b>Son testlerin</b><table>${last.map(r => `<tr><td>${new Date(r[0]).toLocaleDateString('tr-TR')}</td><td style="text-align:right"><b>${r[1]} / ${r[2]}</b></td></tr>`).join('')}</table></div>` : ''}`;
+}
+
+// ====== Durumum (analiz) ======
+function vProgress() {
+  const s = stats(ST.D), maxS = Math.max(60, ...s.last7.map(d => d.sec));
+  return topBar() + `<div class="card hero center"><div class="sub">Bildiğin kelime</div><div style="font-size:46px;font-weight:900">${s.known} <span style="font-size:20px">/ ${W.length}</span></div>
+  <div class="bar" style="background:#ffffff40"><i style="width:${s.known / W.length * 100}%"></i></div></div>
+  <div class="card"><div class="row"><div class="stat"><b>${s.seen}</b><span class="small">gördüğün</span></div><div class="stat"><b>${s.streak} 🔥</b><span class="small">gün seri</span></div><div class="stat"><b>${mins(s.totalSec)}</b><span class="small">toplam dk</span></div></div></div>
+  <div class="card"><b>Son 7 gün (dakika)</b><div class="days">${s.last7.map(d => `<div><span style="height:${Math.max(2, d.sec / maxS * 80)}px"></span>${mins(d.sec)}<br>${['Pz', 'Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct'][new Date(d.k).getDay()]}</div>`).join('')}</div></div>
+  <div class="card"><b>Ünitelere göre</b>${UNITS.map((u, i) => `<div style="margin-top:10px"><div style="display:flex;justify-content:space-between"><span>${u.e} ${esc(u.t)}</span><span class="small">${s.per[i].known}/${s.per[i].total}</span></div><div class="bar"><i style="width:${s.per[i].known / s.per[i].total * 100}%"></i></div></div>`).join('')}</div>
+  <div class="card"><a class="btn w" href="/reminder.ics">🔔 20:00 hatırlatıcısını kur</a></div>
+  <button class="btn r" onclick="logout()">Çıkış yap</button>`;
+}
+
+// ====== KOÇ PANELİ ======
+async function coachLoad() {
+  ST.role = 'coach'; $('#app').innerHTML = '<div class="center" style="margin-top:60px">Yükleniyor...</div>';
+  const r = await api({ action: 'list', coach: ST.coach });
+  if (r.error) { alert(r.error); return viewLogin(); }
+  ST.students = (r.students || []).sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+  if (ST.sel && !ST.students.find(s => s.code === ST.sel)) ST.sel = null;
+  coachRender();
+}
+function coachRender() {
+  if (ST.sel === 'new') return coachForm();
+  if (ST.sel && ST.edit) return coachForm(ST.students.find(s => s.code === ST.sel));
+  if (ST.sel) return coachDetail(ST.students.find(s => s.code === ST.sel));
+  $('#app').innerHTML = `<div class="top"><div class="logo">🧑‍🏫 Koç Paneli</div><button class="back" onclick="coachLoad()">↻ Yenile</button></div>
+  ${LOCAL ? '<div class="card alert small">Deneme modu: veriler sadece bu cihazda.</div>' : ''}
+  ${ST.students.map(st => {
+    const s = stats(st.data);
+    return `<div class="card unit" onclick="ST.sel='${st.code}';ST.edit=false;coachRender()"><div class="em">🎓</div><div class="info"><div class="name">${esc(st.name)} <span class="small">· kod ${esc(st.code)}</span></div>
+    <div class="small">Bugün ${mins(s.today[0])} dk · ${s.known}/${W.length} kelime · 🔥${s.streak}</div><div class="bar"><i style="width:${s.known / W.length * 100}%"></i></div>
+    <div class="small" style="margin-top:4px">${s.lastDay ? 'Son çalışma: ' + new Date(s.lastDay).toLocaleDateString('tr-TR') : 'Henüz çalışmadı'}</div></div></div>`;
+  }).join('') || '<div class="card center small">Henüz öğrenci yok.</div>'}
+  <button class="btn" onclick="ST.sel='new';coachRender()">+ Öğrenci ekle</button>
+  <button class="btn r" style="margin-top:10px" onclick="logout()">Çıkış</button>`;
+}
+function coachDetail(st) {
+  const s = stats(st.data), maxS = Math.max(60, ...s.last7.map(d => d.sec));
+  const lg = s.lgs.slice(-8).reverse();
+  $('#app').innerHTML = `<button class="back" onclick="ST.sel=null;coachRender()">← Öğrenciler</button>
+  <div class="card hero"><h2>${esc(st.name)}</h2><div class="sub">Giriş kodu: ${esc(st.code)}</div>
+  <div style="font-size:40px;font-weight:900;margin-top:8px">${s.known} <span style="font-size:18px">/ ${W.length} kelime biliyor</span></div>
+  <div class="sub">${s.seen} kelime gördü · ${s.due} tekrar bekliyor</div></div>
+  <div class="card"><div class="row"><div class="stat"><b>${mins(s.today[0])}</b><span class="small">bugün dk</span></div><div class="stat"><b>${mins(s.totalSec)}</b><span class="small">toplam dk</span></div><div class="stat"><b>${s.streak}🔥</b><span class="small">gün seri</span></div></div>
+  <div class="small center" style="margin-top:8px">Bugün ${s.today[1]} soru çözdü, ${s.today[2]} doğru</div></div>
+  <div class="card"><b>Son 7 gün (dakika)</b><div class="days">${s.last7.map(d => `<div><span style="height:${Math.max(2, d.sec / maxS * 80)}px"></span>${mins(d.sec)}<br>${['Pz', 'Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct'][new Date(d.k).getDay()]}</div>`).join('')}</div></div>
+  <div class="card"><b>Ünitelere göre</b>${UNITS.map((u, i) => `<div style="margin-top:10px"><div style="display:flex;justify-content:space-between"><span>${u.e} ${esc(u.t)}</span><span class="small">${s.per[i].known} biliyor · ${s.per[i].seen} gördü / ${s.per[i].total}</span></div><div class="bar"><i style="width:${s.per[i].known / s.per[i].total * 100}%"></i></div></div>`).join('')}</div>
+  <div class="card"><b>LGS testleri</b>${lg.length ? `<table>${lg.map(r => `<tr><td>${new Date(r[0]).toLocaleDateString('tr-TR')}</td><td style="text-align:right"><b>${r[1]} / ${r[2]}</b></td></tr>`).join('')}</table>` : '<div class="small">Henüz test çözmedi.</div>'}</div>
+  <div class="card"><b>En çok zorlandığı kelimeler</b>${s.weak.length ? `<table>${s.weak.map(x => `<tr><td>${x.w.star ? '⭐ ' : ''}<b>${esc(x.w.en)}</b></td><td>${esc(x.w.tr)}</td><td style="text-align:right;white-space:nowrap">✅${x.c} ❌${x.x}</td></tr>`).join('')}</table>` : '<div class="small">Henüz yanlış yok.</div>'}</div>
+  <div class="row"><button class="btn w" onclick="ST.edit=true;coachRender()">✏️ Düzenle</button><button class="btn r" onclick="coachDel('${st.code}')">🗑 Sil</button></div>`;
+  scrollTo(0, 0);
+}
+function coachForm(st) {
+  $('#app').innerHTML = `<button class="back" onclick="${st ? 'ST.edit=false' : 'ST.sel=null'};coachRender()">← Geri</button>
+  <div class="card"><h3>${st ? 'Öğrenciyi düzenle' : 'Yeni öğrenci'}</h3>
+  <div style="margin-top:12px" class="small">Öğrencinin adı (sadece sen görürsün)</div><input id="fn" value="${st ? esc(st.name) : ''}" placeholder="Örn. Emir Talha">
+  <div style="margin-top:12px" class="small">4 haneli giriş kodu</div>
+  <div class="row"><input id="fc" inputmode="numeric" maxlength="4" value="${st ? esc(st.code) : ''}" placeholder="1234"><button class="btn w" style="margin-top:6px;flex:.6" onclick="$('#fc').value=String(Math.floor(1000+Math.random()*9000))">🎲 Üret</button></div>
+  ${st ? '<div class="small" style="margin-top:8px">Kodu değiştirsen de öğrencinin ilerlemesi silinmez.</div>' : ''}
+  <div class="err" id="fe"></div>
+  <button class="btn" onclick="coachSave(${st ? `'${st.code}'` : 'null'})">Kaydet</button></div>`;
+}
+async function coachSave(old) {
+  const name = $('#fn').value.trim(), code = $('#fc').value.trim();
+  const r = old ? await api({ action: 'update', coach: ST.coach, code: old, newCode: code, name }) : await api({ action: 'add', coach: ST.coach, name, code });
+  if (r.error) return $('#fe').textContent = r.error;
+  ST.sel = old ? code : null; ST.edit = false; coachLoad();
+}
+async function coachDel(code) {
+  const st = ST.students.find(s => s.code === code);
+  if (!confirm(st.name + ' silinsin mi? Bütün ilerlemesi kalıcı olarak silinir, geri alınamaz.')) return;
+  await api({ action: 'delete', coach: ST.coach, code }); ST.sel = null; coachLoad();
+}
+
+// ====== Başlat ======
+const saved = localStorage.getItem('lgswc_login');
+if (saved) login(saved, true); else viewLogin();
+</script>
+</body>
+</html>
